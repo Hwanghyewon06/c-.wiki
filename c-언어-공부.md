@@ -1,3 +1,4 @@
+'''
 #include <stdio.h>
 
 int main()
@@ -327,3 +328,4 @@ int main()
 //	
 //	printf("data : %d\n", n);
 //}
+'''
