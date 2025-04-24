@@ -564,4 +564,437 @@ switch (값) {
 }
 ```
 
+```#include <stdio.h>
+// #include <conio.h> // 이건 지금 코드에선 필요 없음
+
+int main()
+{
+  switch ('1' - '0')
+  {
+  case 1:
+    printf("Hello : %d\n", 1);
+    break;
+  case 2:
+    printf("Hello : %d\n", 2);
+    break;
+  case 3:
+    printf("Hello : %d\n", 3);
+    break;
+  default:
+    printf("default\n");
+    break;
+  }
+}
+```
+
+# 참고: 왜 '1' - '0'을 쓰나요?
+
+키보드에서 문자 '1'을 입력했을 때, 이를 숫자 1로 바꾸고 싶을 때 자주 씁니다!
+
+```#include <stdio.h>
+#include <conio.h>  // _getch() 함수 사용을 위한 헤더
+
+int main()
+{
+  switch (_getch() - '0')
+  {
+  case 1:
+    printf("Hello : %d\n", 1);
+    break;
+  case 2:
+    printf("Hello : %d\n", 2);
+    break;
+  case 3:
+    printf("Hello : %d\n", 3);
+    break;
+  default:
+    printf("default\n");
+    break;
+  }
+}
+```
+
+# 포인트별로 해석
+
+ _getch()
+콘솔에서 키보드 입력을 1개 즉시 읽어오는 함수예요.
+
+엔터 없이도 키 하나만 누르면 바로 값이 들어옵니다.
+
+conio.h 헤더파일이 필요합니다. (Windows 전용)
+
+ _getch() - '0'
+예를 들어 사용자가 '2'(문자 2)를 눌렀다면:
+
+'2'의 아스키 값은 50
+
+'0'의 아스키 값은 48
+
+50 - 48 = 2
+
+즉, 입력한 문자 숫자를 정수로 바꾸는 역할을 해요!
+
+```
+#include <stdio.h>
+int main()
+{
+  for (int i = 0; i < 5; ++i)
+  {
+    printf("[%d] : %d\n", i, i+1);
+  }
+}
+```
+# 한 줄씩 해석
+
+for (int i = 0; i < 5; ++i)
+반복 변수 i를 0부터 시작해서,
+
+i < 5일 동안 반복합니다.
+
+반복할 때마다 i는 1씩 증가 (++i).
+
+즉, i는 0 → 1 → 2 → 3 → 4까지 진행되고, 총 5번 반복합니다.
+
+printf("[%d] : %d\n", i, i+1);
+이 줄은 i와 i + 1을 함께 출력하는 부분입니다.
+
+[%d] → 현재 반복 횟수(i)
+
+: %d → i + 1 값 출력
+
+\n → 줄 바꿈
+
+# 요약
+
+반복 횟수 i | 출력 결과
+-- | --
+0 | [0] : 1
+1 | [1] : 2
+2 | [2] : 3
+3 | [3] : 4
+4 | [4] : 5
+
+```
+#include <stdio.h>
+
+int main()
+{
+  int i = 0;
+
+  while ( i < 5 )
+  {
+    printf("[%d] : %d\n", i, i + 1);
+    ++i;
+  }
+}
+```
+
+# 한 줄씩 쉽게 해석
+
+int i = 0;
+변수 i를 선언하고 초기값으로 0을 설정합니다.
+
+이 변수는 반복 횟수를 세는 데 사용됩니다.
+
+while (i < 5)
+조건: i가 5보다 작을 동안 계속 반복!
+
+즉, i = 0, 1, 2, 3, 4일 때까지 총 5번 반복합니다.
+
+# 흐름 요약
+
+반복 전 i 값 | 출력 결과 | 반복 후 i 값
+-- | -- | --
+0 | [0] : 1 | 1
+1 | [1] : 2 | 2
+2 | [2] : 3 | 3
+3 | [3] : 4 | 4
+4 | [4] : 5 | 5 → 조건 종료
+
+# for vs while
+
+for 문은 반복 조건, 변수 초기화, 증가를 한 줄에 씁니다.
+
+while 문은 더 직관적이고 단계별로 분리해서 보는 연습에 좋아요!
+
+```
+#include <stdio.h>
+#include <conio.h>
+
+int main()
+{
+  while (1) // 무한 루프 시작
+  {
+    printf("문자 입력(종료:q) : ");
+    
+    char c = _getch(); // 사용자로부터 문자 하나 입력 (화면에 안 보임)
+    
+    if (c == 'q') // 입력한 문자가 q이면
+      break;      // 반복 종료
+
+    printf("Hello : %c\n", c); // 입력한 문자 출력
+  }
+}
+```
+
+#포인트 해석
+
+ while (1)
+조건이 항상 참이므로 무한 반복합니다.
+
+종료는 직접 break; 문으로 제어합니다.
+
+ _getch()
+키보드로 한 글자 입력 받음
+
+Enter 없이도 즉시 입력됨
+
+콘솔에 입력한 문자는 보이지 않음
+
+→ 이건 conio.h에서 제공하는 함수이고 Windows 전용이에요.
+
+ if (c == 'q')
+입력한 문자가 'q'이면 반복을 끝냅니다.
+
+→ break;로 while문을 빠져나감
+
+ printf("Hello : %c\n", c);
+q가 아닌 다른 문자를 입력했을 경우,
+
+그 문자를 포함해서 출력: "Hello : <입력한 문자>"
+
+# 요약
+
+입력 문자 | 동작
+-- | --
+'a' | Hello : a 출력하고 반복 계속
+'b' | Hello : b 출력하고 반복 계속
+'q' | 조건 만족 → break → 프로그램 종료
+
+```
+#include <stdio.h>
+#include <conio.h>
+
+int main()
+{
+  int run = 1;  // 반복을 제어할 변수, 처음엔 1(참)
+
+  while (run)
+  {
+    printf("문자 입력(종료:q) : ");
+
+    char c = _getch();  // 문자 1개 입력 (콘솔에 표시 안 됨)
+
+    if (c == 'q')       // 입력한 문자가 'q'면
+      run = 0;          // run을 0으로 → while 종료 조건
+    else
+      printf("Hello : %c\n", c);  // q가 아니면 출력
+  }
+}
+```
+
+# 한 줄씩 쉽게 설명
+
+ int run = 1;
+무한 루프를 제어할 변수입니다.
+
+1이면 계속 실행, 0이면 종료.
+
+ while (run)
+run이 1일 동안 반복 (조건이 참일 동안 계속 실행됨)
+
+ char c = _getch();
+키보드에서 문자 하나 입력받음 (즉시, 콘솔에 안 보임)
+
+예: 사용자가 a를 누르면 c에는 'a'가 저장됨
+
+ if (c == 'q')
+입력한 문자가 q라면 → run = 0 → while 조건이 거짓이 됨 → 반복 종료
+
+ else printf("Hello : %c\n", c);
+q가 아니면 입력한 문자를 출력함.
+
+# 핵심 차이점: break vs run
+
+방법 | 설명
+-- | --
+break; | 반복문을 즉시 빠져나감
+run = 0; | 조건 변수 변경 → while(run) 종료됨
+
+# 반복문: 1~10까지 숫자 체크
+
+```
+for (int i = 1; i <= 10; i = i + 1)
+{
+  if (i % 2 == 0)
+    printf("even : %d\n", i);
+
+  if (i % 2 == 1)
+    printf("odd : %d\n", i);
+}
+```
+
+odd : 1
+even : 2
+odd : 3
+even : 4
+...
+even : 10
+
+# 덧셈 예제 (sum 값 변화)
+```
+int sum = 0;
+printf("sum = %d\n", sum);
+
+sum = sum + 1;
+printf("sum = %d\n", sum);
+
+sum = sum + 2;
+printf("sum = %d\n", sum);
+
+sum = sum + 3;
+printf("sum = %d\n", sum);
+```
+출력 결과
+
+sum = 0
+sum = 1
+sum = 3
+sum = 6
+
+# 기본 코드: 1~10까지 합 계산
+```
+#include <stdio.h>
+
+int main()
+{
+  int sum = 0;
+
+  for (int i = 1; i <= 10; i++)
+  {
+    sum = sum + i;  // 또는 sum += i;
+  }
+
+  printf("1부터 10까지의 총합: %d\n", sum);
+}
+```
+# 참고: 수학 공식 사용도 가능
+1부터 n까지의 합 = n * (n + 1) / 2
+예: 10 * (10 + 1) / 2 = 55
+
+```
+int n = 10;
+int sum = n * (n + 1) / 2;
+```
+
+# 짝수 합, 홀수 합 구분 코드
+
+```
+#include <stdio.h>
+
+int main()
+{
+  int even_sum = 0; // 짝수 합
+  int odd_sum = 0;  // 홀수 합
+
+  for (int i = 1; i <= 10; i++)
+  {
+    if (i % 2 == 0)
+      even_sum += i;  // 짝수면 even_sum에 더함
+    else
+      odd_sum += i;   // 홀수면 odd_sum에 더함
+  }
+
+  printf("짝수 합 : %d\n", even_sum);
+  printf("홀수 합 : %d\n", odd_sum);
+}
+```
+실행 결과
+
+짝수 합 : 30
+홀수 합 : 25
+
+# 함수 정의
+
+```
+#include <stdio.h>
+
+void PrintHello(int size)
+{
+  for (int i = 0; i < size; ++i)
+    printf("Hello: %d\n", i + 1);
+
+  puts("");  // 줄 바꿈 (빈 줄 출력)
+}
+
+int main()
+{
+  PrintHello(2);
+  PrintHello(3);
+  PrintHello(10);
+}
+```
+
+
+
+# 한 줄씩 코드 해석
+
+
+void PrintHello(int size)
+PrintHello라는 함수를 정의함
+
+size만큼 "Hello: 숫자"를 출력함
+
+for (int i = 0; i < size; ++i)
+i를 0부터 시작해서 size보다 작을 동안 반복
+
+printf("Hello: %d\n", i + 1);
+반복하면서 Hello: 1, Hello: 2, ... 이런 식으로 출력
+
+puts("");
+빈 줄 출력
+
+줄 바꿈만 하고, 아무 글자도 출력하지 않음
+
+다음 호출 출력과 구분하기 위해 사용됨
+
+main() 함수에서
+
+PrintHello(2);
+PrintHello(3);
+PrintHello(10);
+
+위에서 만든 함수 PrintHello()를 세 번 호출함
+
+첫 번째는 2번
+
+두 번째는 3번
+
+세 번째는 10번 출력
+
+전체 출력 결과
+
+Hello: 1
+Hello: 2
+
+Hello: 1
+Hello: 2
+Hello: 3
+
+Hello: 1
+Hello: 2
+Hello: 3
+Hello: 4
+Hello: 5
+Hello: 6
+Hello: 7
+Hello: 8
+Hello: 9
+Hello: 10
+
+요약
+
+PrintHello(size) → size번 반복해서 "Hello: n" 출력
+
+puts("") → 출력 구분용 빈 줄
 
