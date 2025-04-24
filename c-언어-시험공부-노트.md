@@ -527,3 +527,41 @@ int main()
 >= | 크거나 같다
 == | 같다
 != | 같지 않다
+
+```
+#include <stdio.h> 
+int main() 
+{ 
+  switch (5) 
+  { 
+  case 1: 
+    printf("Hello : %d\n", 1); 
+    break; 
+  case 2: 
+    printf("Hello : %d\n", 2); 
+    break; 
+  case 3: 
+    printf("Hello : %d\n", 3); 
+    break; 
+  default: 
+    printf("default\n"); 
+    break; 
+  } 
+}
+```
+```
+switch (값) {
+  case 값1:
+    // 실행할 코드
+    break;
+  case 값2:
+    // 실행할 코드
+    break;
+  ...
+  default:
+    // 위에 아무것도 해당 안 될 때 실행
+    break;
+}
+```
+
+
