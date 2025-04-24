@@ -257,6 +257,7 @@
 //	return 0;
 //}
 ```
+2주차
 ```
 #include <stdio.h>
 int main()
@@ -438,6 +439,7 @@ int main()
 //  printf("%d\n", n);
 //}
 ```
+3주차
 ```
 //#pragma warning(disable:4996)
 #include <stdio.h>
@@ -929,7 +931,7 @@ int main()
 //  printf("Hello\n");
 //}
 ```
-
+4주차
 ```
 //#include <stdio.h>
 //
@@ -1277,6 +1279,7 @@ int main()
 //  printf("string : %s\n", "Hello!");
 //}
 ```
+5주차
 ```
 #include <stdio.h>
 int main()
@@ -1594,7 +1597,7 @@ int main()
 //  printf("data : %d\n", n);
 //}
 ```
-
+6주차
 ```
 #include <stdio.h>
 int main()
