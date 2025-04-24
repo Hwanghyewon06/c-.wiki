@@ -939,7 +939,7 @@ int main()
 
 # 한 줄씩 코드 해석
 
-
+```
 void PrintHello(int size)
 PrintHello라는 함수를 정의함
 
@@ -991,6 +991,7 @@ Hello: 7
 Hello: 8
 Hello: 9
 Hello: 10
+```
 
 요약
 
