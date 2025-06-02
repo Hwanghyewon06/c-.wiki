@@ -53,7 +53,9 @@ for (int i = 0; s1[i] != '\0'; ++i)
 A : 65 B : 66 C : 67 
 ✅ 4. double 자료형과 포인터 연산 
 🔹 예제 코드 
-double da[4] = { 1.1, 2.2, 3.3, 4.4 }; double* pd = &da[1]; 
+double da[4] = { 1.1, 2.2, 3.3, 4.4 }; 
+
+double* pd = &da[1]; 
 printf("%g %g\n", da[1], pd[0]); 
 // 2.2 2.2 
 printf("%g %g\n", da[2], pd[1]); 
