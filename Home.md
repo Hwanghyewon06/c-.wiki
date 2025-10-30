@@ -1,2 +1,2 @@
 Welcome to the c- wiki! 
-# 안녕하세요!
+* 안녕하세요!
