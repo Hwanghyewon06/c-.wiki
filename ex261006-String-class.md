@@ -22,12 +22,13 @@ public:
 	
     void append(const char* s) 
     {
-	    
+	s += "!";     // O - string 은 가능
+	cout << s1 << endl;   
 	    
     }
     void c_str(const char* s) 
     {
-	    
+	    s1[0] = 'Z';
 	    
     }
     char& (int idx)
