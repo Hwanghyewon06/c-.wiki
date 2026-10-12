@@ -10,7 +10,7 @@ public:
         data = new string[strlen(s) + 1];
         strcpy(data, s);
     }
-    String(const String& arg)
+    String(const char& arg)
     {
         data = new string[strlen(arg.s) + 1];
         strcpy(data, arg.s);
@@ -19,17 +19,21 @@ public:
     {
         delete[] data;
     }
-    void SetX(const String* s)
-    {
-        
-        
-    }
 	
-	void append(const string* s) 
-	{
+    void append(const char* s) 
+    {
 	    
 	    
-	}
+    }
+    void c_str(const char* s) 
+    {
+	    
+	    
+    }
+    char& (int idx)
+    {
+       return data[idx];
+    }
 	const string* c_str() { return ""; }
 
 };
